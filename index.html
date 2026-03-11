@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Threads — Fashion Store</title>
+  <meta name="description" content="Discover the latest fashion at Aura Threads. Shop dresses, shirts, pants, and girls' dresses with unmatched style." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- Ambient Orb -->
+<div class="orb-extra"></div>
+
+<!-- ══ NAVBAR ════════════════════════════════════════════════ -->
+<nav class="navbar">
+  <a class="navbar-brand" href="#">✦ Aura Threads</a>
+  <ul class="navbar-nav">
+    <li><a href="#shop" class="active">Shop</a></li>
+    <li><a href="#dresses">Dresses</a></li>
+    <li><a href="#shirts">Shirts</a></li>
+    <li><a href="#pants">Pants</a></li>
+    <li><a href="#girls">Girls</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <!-- Wishlist -->
+    <div class="badge-wrap">
+      <button class="btn-icon" id="wishlist-btn" title="Wishlist" aria-label="Open Wishlist">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <span class="badge" id="wishlist-badge" style="display:none;">0</span>
+    </div>
+    <!-- Cart -->
+    <div class="badge-wrap">
+      <button class="btn-icon" id="cart-btn" title="Shopping Cart" aria-label="Open Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </button>
+      <span class="badge" id="cart-badge" style="display:none;">0</span>
+    </div>
+    <!-- Admin -->
+    <a href="admin.html" class="btn btn-glass btn-sm">
+      <i class="fa-solid fa-lock"></i> Admin
+    </a>
+  </div>
+</nav>
+
+<!-- ══ PAGE CONTENT ══════════════════════════════════════════ -->
+<div class="page-content">
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <span class="hero-tag">✦ New collection 2025</span>
+      <h1>Where <span class="gradient-text">Style</span><br>Meets Soul</h1>
+      <p>Discover handpicked fashion that speaks your personality. From flowing dresses to sharp formals — curated with love.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-sparkles"></i> Explore Collection
+        </a>
+        <button class="btn btn-glass btn-lg" id="hero-wish-btn">
+          <i class="fa-regular fa-heart"></i> My Wishlist
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card" onclick="scrollToShop()">
+        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80" alt="Floral Maxi Dress" loading="lazy"/>
+        <div class="hero-card-label">✦ Dresses</div>
+      </div>
+      <div class="hero-card" onclick="scrollToShop()">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Classic Shirt" loading="lazy"/>
+        <div class="hero-card-label">✦ Shirts</div>
+      </div>
+      <div class="hero-card" onclick="scrollToShop()">
+        <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf3?w=400&q=80" alt="Girls Dresses" loading="lazy"/>
+        <div class="hero-card-label">✦ Girls</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORY TABS ─────────────────────────────────────── -->
+  <section class="categories" id="shop">
+    <div class="section-header">
+      <h2 class="gradient-text">Our Collections</h2>
+      <p>Browse through our curated fashion categories</p>
+    </div>
+    <div class="category-tabs">
+      <button class="cat-tab active" data-cat="All" id="tab-all">All Items</button>
+      <button class="cat-tab" data-cat="Dresses" id="tab-dresses">
+        <i class="fa-solid fa-vest"></i> Dresses
+      </button>
+      <button class="cat-tab" data-cat="Shirts" id="tab-shirts">
+        <i class="fa-solid fa-shirt"></i> Shirts
+      </button>
+      <button class="cat-tab" data-cat="Pants" id="tab-pants">
+        <i class="fa-solid fa-layer-group"></i> Pants
+      </button>
+      <button class="cat-tab" data-cat="Girls' Dresses" id="tab-girls">
+        <i class="fa-solid fa-star"></i> Girls' Dresses
+      </button>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS GRID ─────────────────────────────────────── -->
+  <section class="products-section">
+    <div class="products-grid" id="products-grid">
+      <!-- Cards injected by user.js -->
+    </div>
+  </section>
+
+</div><!-- /page-content -->
+
+<!-- ══ CART DRAWER ════════════════════════════════════════════ -->
+<div class="drawer-overlay" id="cart-overlay"></div>
+<aside class="drawer" id="cart-drawer" aria-label="Shopping Cart">
+  <div class="drawer-header">
+    <h3><i class="fa-solid fa-bag-shopping" style="color:var(--primary);margin-right:8px;"></i>Shopping Cart</h3>
+    <button class="drawer-close" id="cart-close" aria-label="Close Cart">&times;</button>
+  </div>
+  <div class="drawer-body" id="cart-body">
+    <div class="drawer-empty">
+      <div class="empty-icon">🛍️</div>
+      <p>Your cart is empty.<br><small>Add items to get started!</small></p>
+    </div>
+  </div>
+  <div class="drawer-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cart-total">₹0</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="showToast('🎉 Order placed! Thank you for shopping at Aura Threads.','✅')">
+      <i class="fa-solid fa-check"></i> Place Order
+    </button>
+  </div>
+</aside>
+
+<!-- ══ WISHLIST DRAWER ════════════════════════════════════════ -->
+<div class="drawer-overlay" id="wish-overlay"></div>
+<aside class="drawer" id="wish-drawer" aria-label="Wishlist">
+  <div class="drawer-header">
+    <h3><i class="fa-regular fa-heart" style="color:var(--secondary);margin-right:8px;"></i>My Wishlist</h3>
+    <button class="drawer-close" id="wish-close" aria-label="Close Wishlist">&times;</button>
+  </div>
+  <div class="drawer-body" id="wish-body">
+    <div class="drawer-empty">
+      <div class="empty-icon">💜</div>
+      <p>No items in wishlist.<br><small>Heart items you love!</small></p>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ PRODUCT DETAIL MODAL ███████████████████████████████████ -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-inner">
+      <div class="modal-img" id="modal-img-wrap">
+        <img id="modal-img" src="" alt="Product Image" />
+        <button class="modal-close-btn" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-code" id="modal-code"></div>
+        <h2 class="modal-name" id="modal-name"></h2>
+        <div class="modal-cat"  id="modal-cat"></div>
+        <div class="modal-price" id="modal-price"></div>
+        <div class="modal-meta" id="modal-meta"></div>
+        <p   class="modal-desc" id="modal-desc"></p>
+        <div class="modal-sizes-label">Available Sizes</div>
+        <div class="modal-sizes" id="modal-sizes"></div>
+        <div class="modal-stock" id="modal-stock"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══════════════════════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ── Print Area ── -->
+<div id="print-area"></div>
+
+<script src="data.js"></script>
+<script src="user.js"></script>
+</body>
+</html>

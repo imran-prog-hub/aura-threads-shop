@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Aura Threads</title>
+    <meta name="description" content="Admin panel for Aura Threads fashion store." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <div class="orb-extra"></div>
+
+    <!-- ══ LOGIN PAGE ═════════════════════════════════════════════ -->
+    <div class="admin-login-page" id="login-page">
+        <div class="login-card glass">
+            <div class="login-logo">🔐</div>
+            <h1 class="login-title gradient-text">Admin Portal</h1>
+            <p class="login-sub">Aura Threads — Staff Login</p>
+
+            <div id="login-error" class="login-error">
+                <i class="fa-solid fa-triangle-exclamation"></i> Invalid username or password.
+            </div>
+
+            <form id="login-form" autocomplete="off">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter username" required
+                        autocomplete="username" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password" required
+                        autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </button>
+            </form>
+
+            <p style="margin-top:24px;font-size:0.8rem;color:var(--text-light);">
+                <a href="index.html" style="color:var(--primary);font-weight:600;text-decoration:none;">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Shop
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- ══ ADMIN DASHBOARD ════════════════════════════════════════ -->
+    <div id="dashboard-page" style="display:none;">
+
+        <!-- Admin Navbar -->
+        <nav class="admin-nav">
+            <a class="navbar-brand" href="index.html">✦ Aura Threads</a>
+            <div style="display:flex;align-items:center;gap:16px;">
+                <span style="font-size:0.9rem;font-weight:600;color:var(--text-mid);">
+                    <i class="fa-solid fa-user-tie"></i> Admin
+                </span>
+                <a href="index.html" class="btn btn-glass btn-sm">
+                    <i class="fa-solid fa-shop"></i> View Shop
+                </a>
+                <button class="btn btn-outline btn-sm" id="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="admin-dashboard">
+            <h1 class="gradient-text">Admin Dashboard</h1>
+            <p class="sub">Manage billing, inventory &amp; products for <strong>Aura Threads</strong></p>
+
+            <div class="admin-grid">
+
+                <!-- LEFT: Billing Panel -->
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <div class="panel-card-icon">🧾</div>
+                        <h3>New Bill</h3>
+                        <span style="margin-left:auto;font-size:0.8rem;color:var(--text-light);" id="bill-date"></span>
+                    </div>
+                    <div class="panel-card-body">
+
+                        <!-- Code lookup row -->
+                        <div class="bill-input-row">
+                            <div class="form-group">
+                                <label class="form-label" for="prod-code">Unique Product Code</label>
+                                <input type="text" id="prod-code" class="form-control"
+                                    placeholder="e.g. DRS001, SHT002…" autocomplete="off"
+                                    style="text-transform:uppercase;" />
+                            </div>
+                            <button class="btn btn-primary" id="lookup-btn">
+                                <i class="fa-solid fa-magnifying-glass"></i> Fetch
+                            </button>
+                        </div>
+
+                        <!-- Fetched product preview -->
+                        <div id="fetched-preview" style="display:none;margin-bottom:20px;">
+                            <div class="panel-card"
+                                style="padding:0;background:rgba(124,58,237,0.05);border:1.5px solid rgba(124,58,237,0.2);">
+                                <div style="display:flex;gap:16px;padding:16px;align-items:center;">
+                                    <img id="prev-img" src="" alt=""
+                                        style="width:72px;height:72px;object-fit:cover;border-radius:12px;flex-shrink:0;" />
+                                    <div style="flex:1;min-width:0;">
+                                        <div style="font-weight:700;font-size:1rem;margin-bottom:4px;" id="prev-name">
+                                        </div>
+                                        <div style="font-size:0.8rem;color:var(--text-light);margin-bottom:6px;"
+                                            id="prev-cat"></div>
+                                        <div style="font-size:1.1rem;font-weight:800;background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"
+                                            id="prev-price"></div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <div style="font-size:0.8rem;color:var(--text-light);margin-bottom:4px;">
+                                            Available Qty</div>
+                                        <div style="font-size:1.4rem;font-weight:800;" id="prev-qty"></div>
+                                        <div style="margin-top:8px;">
+                                            <label class="form-label" style="font-size:0.75rem;">Bill Qty</label>
+                                            <input type="number" id="bill-qty" class="form-control bill-qty-input"
+                                                min="1" value="1" style="width:80px;" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap;" id="prev-sizes">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" style="width:100%;margin-top:12px;" id="add-to-bill-btn">
+                                <i class="fa-solid fa-plus"></i> Add to Bill
+                            </button>
+                        </div>
+
+                        <!-- Fetch error -->
+                        <div id="fetch-error"
+                            style="display:none;color:var(--danger);font-size:0.88rem;font-weight:600;padding:10px 14px;background:rgba(239,68,68,0.08);border-radius:12px;margin-bottom:16px;border:1px solid rgba(239,68,68,0.2);">
+                            <i class="fa-solid fa-circle-xmark"></i> Product not found. Check the code and try again.
+                        </div>
+
+                        <!-- Bill Table -->
+                        <div class="bill-table-wrap" id="bill-table-wrap" style="display:none;">
+                            <table class="bill-table" id="bill-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Code</th>
+                                        <th>Item</th>
+                                        <th>Size</th>
+                                        <th>Price</th>
+                                        <th>Qty</th>
+                                        <th>Total</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bill-tbody"></tbody>
+                            </table>
+                            <div class="bill-total-bar">
+                                <span class="bill-total-label">Grand Total</span>
+                                <span class="bill-total-val" id="grand-total">₹0</span>
+                            </div>
+                            <div class="bill-actions">
+                                <button class="btn btn-primary btn-lg" style="flex:1;" id="print-bill-btn">
+                                    <i class="fa-solid fa-print"></i> Finalize &amp; Print Bill
+                                </button>
+                                <button class="btn btn-danger" id="clear-bill-btn">
+                                    <i class="fa-solid fa-trash"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="bill-empty-msg"
+                            style="text-align:center;color:var(--text-light);padding:30px 0;font-size:0.95rem;">
+                            <div style="font-size:2.5rem;margin-bottom:12px;">🧾</div>
+                            Enter product codes above to build the bill.
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT: Inventory Panel -->
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <div class="panel-card-icon">📦</div>
+                        <h3>Inventory</h3>
+                        <button class="btn btn-glass btn-sm" style="margin-left:auto;" id="refresh-inv-btn">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                    <div class="panel-card-body" style="max-height:calc(100vh - 260px);overflow-y:auto;">
+                        <div class="inv-list" id="inv-list">
+                            <!-- filled by admin.js -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ══ MANAGE PRODUCTS SECTION ═══════════════════════════════ -->
+            <div style="margin-top:28px;">
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <div class="panel-card-icon">🗂️</div>
+                        <h3>Manage Products</h3>
+                        <button class="btn btn-primary btn-sm" style="margin-left:auto;" id="toggle-add-form-btn">
+                            <i class="fa-solid fa-plus"></i> Add New Product
+                        </button>
+                    </div>
+
+                    <!-- Add Product Form (collapsible) -->
+                    <div id="add-product-form-wrap" style="display:none;border-bottom:1px solid rgba(255,255,255,0.5);">
+                        <div class="panel-card-body">
+                            <h4 style="margin-bottom:20px;font-size:1rem;color:var(--primary);">
+                                <i class="fa-solid fa-circle-plus"></i> Add New Product
+                            </h4>
+                            <div class="add-product-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Unique Code <span
+                                            style="color:var(--danger)">*</span></label>
+                                    <input type="text" id="np-id" class="form-control" placeholder="e.g. DRS006"
+                                        style="text-transform:uppercase;" autocomplete="off" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Product Name <span
+                                            style="color:var(--danger)">*</span></label>
+                                    <input type="text" id="np-name" class="form-control"
+                                        placeholder="e.g. Floral Maxi Dress" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Category <span
+                                            style="color:var(--danger)">*</span></label>
+                                    <select id="np-cat" class="form-control">
+                                        <option value="">Select category…</option>
+                                        <option value="Dresses">Dresses</option>
+                                        <option value="Shirts">Shirts</option>
+                                        <option value="Pants">Pants</option>
+                                        <option value="Girls' Dresses">Girls' Dresses</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Price (₹) <span
+                                            style="color:var(--danger)">*</span></label>
+                                    <input type="number" id="np-price" class="form-control" placeholder="e.g. 1299"
+                                        min="1" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Stock Quantity <span
+                                            style="color:var(--danger)">*</span></label>
+                                    <input type="number" id="np-qty" class="form-control" placeholder="e.g. 20"
+                                        min="0" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Color</label>
+                                    <input type="text" id="np-color" class="form-control"
+                                        placeholder="e.g. Red, Multi" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Material</label>
+                                    <input type="text" id="np-material" class="form-control"
+                                        placeholder="e.g. Cotton" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Sizes <span style="color:var(--danger)">*</span></label>
+                                    <input type="text" id="np-sizes" class="form-control"
+                                        placeholder="Comma-separated: S,M,L,XL" />
+                                </div>
+                                <div class="form-group" style="grid-column:1/-1;">
+                                    <label class="form-label">Description</label>
+                                    <textarea id="np-desc" class="form-control" rows="2"
+                                        placeholder="Short product description…"
+                                        style="resize:vertical;font-family:'Outfit',sans-serif;"></textarea>
+                                </div>
+                                <div class="form-group" style="grid-column:1/-1;">
+                                    <label class="form-label">Image URL</label>
+                                    <input type="url" id="np-img" class="form-control"
+                                        placeholder="https://images.unsplash.com/…" />
+                                    <small
+                                        style="color:var(--text-light);font-size:0.75rem;margin-top:4px;display:block;">
+                                        Paste any public image URL or leave blank for a placeholder.
+                                    </small>
+                                </div>
+                            </div>
+                            <div id="add-product-error"
+                                style="display:none;color:var(--danger);font-size:0.85rem;font-weight:600;padding:10px 14px;background:rgba(239,68,68,0.08);border-radius:12px;margin-bottom:12px;border:1px solid rgba(239,68,68,0.2);">
+                            </div>
+                            <div style="display:flex;gap:12px;margin-top:16px;">
+                                <button class="btn btn-primary" id="save-product-btn">
+                                    <i class="fa-solid fa-floppy-disk"></i> Save Product
+                                </button>
+                                <button class="btn btn-glass" id="cancel-add-btn">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product List with Delete -->
+                    <div class="panel-card-body">
+                        <div id="manage-products-list">
+                            <!-- filled by admin.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── Print Area ─────────────────────────────────────────────── -->
+    <div id="print-area"></div>
+
+    <!-- ── Toast ─────────────────────────────────────────────────── -->
+    <div id="toast-container"></div>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
