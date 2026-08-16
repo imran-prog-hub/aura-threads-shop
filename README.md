@@ -43,3 +43,4 @@ This project was created to practice web development, UI design, and frontend de
 ---
 
 ⭐ If you like this project, feel free to star the repository!
+this is basic template for webpage for beginners 
